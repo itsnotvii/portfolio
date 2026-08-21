@@ -60,18 +60,22 @@
   {
     "id": 4,
     "title": "Mercari Clone",
-    "description": "Mercari-inspired marketplace app built with Next.js 14, TypeScript, and Tailwind CSS. Browse listings, view item details, and list items for sale.",
+    "description": "A production-grade peer-to-peer marketplace built with Next.js 16, Supabase, Stripe, and the Anthropic Claude API. Ships a full buying and selling experience — not just a UI clone.",
     "bullets": [
-      "Implemented product browsing, item detail pages, and responsive UI components for a seamless user experience",
-      "Built item listing functionality allowing users to create and manage products for sale",
-      "Currently a work in progress"
+      "AI listing generator — upload a photo and Claude automatically writes the title, description, category, condition, and suggested price using vision analysis",
+      "Full buying flow with Stripe Checkout, make-an-offer negotiation with accept/decline, seller reviews and star ratings, and a profile settings system",
+      "Real-time search suggestions, recently viewed row, rotating featured banner, dark mode, skeleton loading states, and image upload to Supabase Storage"
     ],
     "tech": [
-      { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+      { "name": "Next.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
       { "name": "TypeScript", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-      { "name": "Next.Js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" }
+      { "name": "Supabase", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
+      { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+      { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+      { "name": "Vercel", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" }
     ],
     "github": "https://github.com/itsnotvii/mercari-clone",
-    "image": "/images/x.png"
+    "live": "https://mercari-clone-beige.vercel.app",
+    "image": "/images/Mercari_Clone.png"
   }
 ]

@@ -16,6 +16,16 @@ export default function Projects() {
           <ProjectCard key={project.id} project={project} index={i} featured={i === 0} />
         ))}
       </div>
+
+      <div className="mt-10 flex justify-end">
+        <a href="https://github.com/itsnotvii?tab=repositories" target="_blank" rel="noreferrer"
+          className="group inline-flex items-center gap-3 font-mono text-sm text-dim hover:text-accent transition-colors duration-200">
+          <span className="border-b border-border group-hover:border-accent pb-1 transition-colors duration-200">
+            More projects on GitHub
+          </span>
+          <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        </a>
+      </div>
     </section>
   )
 }

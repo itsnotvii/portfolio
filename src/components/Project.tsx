@@ -85,6 +85,7 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
           ))}
         </div>
 
+        {(project.live || project.github) && (
         <div className="flex gap-3 pt-4 border-t border-border">
           {project.live && (
             <a href={project.live} target="_blank" rel="noreferrer"
@@ -99,6 +100,7 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
             </a>
           )}
         </div>
+        )}
       </div>
 
       {/* Accent line on hover */}

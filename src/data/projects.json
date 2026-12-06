@@ -1,38 +1,35 @@
 [
   {
     "id": 1,
-    "title": "Mercari Clone",
-    "description": "A peer-to-peer marketplace built with Next.js, Supabase, Stripe, and the Claude API. A full buying and selling experience — not just a UI clone.",
+    "title": "Facial Recognition Door Access",
+    "description": "A facial recognition door lock that replaced the physical key on the SJSU Software & Computer Engineering Society's office door. Built with an SCE team. I built the React/Node.js frontend.",
     "bullets": [
-      "AI listing generator: upload a photo and Claude writes the title, description, category, and suggested price",
-      "Stripe checkout, make-an-offer negotiation, and seller reviews with star ratings",
-      "Live search suggestions, dark mode, and image uploads to Supabase Storage"
+      "Built the React/Node.js frontend for the system the club uses every day to unlock its office",
+      "Collaborated on the FPGA pipeline: an AMD Kria KV260 running Vitis AI (VART) generates 512-dimensional face embeddings, matches them against PostgreSQL by cosine similarity, and unlocks the door through a FastAPI service"
     ],
     "tech": [
-      { "name": "Next.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
-      { "name": "TypeScript", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-      { "name": "Supabase", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
       { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-      { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-      { "name": "Vercel", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" }
-    ],
-    "github": "https://github.com/itsnotvii/mercari-clone",
-    "live": "https://mercari-clone-beige.vercel.app"
+      { "name": "Node.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+      { "name": "FastAPI", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
+      { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+      { "name": "Docker", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+      { "name": "AMD Kria KV260", "icon": "https://cdn.simpleicons.org/amd/888888" }
+    ]
   },
   {
     "id": 2,
     "title": "Digit Classifier",
-    "description": "A CNN trained from scratch in PyTorch, exported to ONNX, and run entirely in the browser. Draw a digit and get a real-time prediction.",
+    "description": "A CNN trained from scratch in PyTorch, exported to ONNX, and run entirely in the browser with no backend server. Draw a digit and get a real-time prediction.",
     "bullets": [
-      "99.2% test accuracy on MNIST (60,000 training images)",
-      "Live predictions with confidence scores as you draw"
+      "99.2% test accuracy on the 60,000-image MNIST dataset",
+      "React drawing canvas that shows a live prediction and confidence score as you draw"
     ],
     "tech": [
       { "name": "PyTorch", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" },
       { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
       { "name": "ONNX", "icon": "https://cdn.simpleicons.org/onnx/888888" },
       { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-      { "name": "JavaScript", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" }
+      { "name": "Vercel", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" }
     ],
     "github": "https://github.com/itsnotvii/digit-classifier",
     "live": "https://digit-classifier-ten.vercel.app",
@@ -41,17 +38,17 @@
   {
     "id": 3,
     "title": "DevCore Inventory Tracker",
-    "description": "An inventory system for grocery stores that tracks stock and expiration dates, forecasts demand from sales history, and recommends when to reorder. Built with a six-person team for CMPE 131 at SJSU.",
+    "description": "A full-stack inventory platform for grocery stores with stock and expiry tracking, automated alerts, supplier reorders, and demand forecasting. Built with a team for CMPE 131 at SJSU.",
     "bullets": [
-      "Per-product demand forecasts from a ridge regression model, backtested against a moving average, with Claude explaining each forecast in plain English",
-      "Barcode scanning, low-stock and expiration alerts, purchase orders, and role-based access with MFA"
+      "Per-product demand forecasting with weighted ridge regression, validated by 14-day holdout backtesting against a moving-average baseline",
+      "Three-tier role-based access with PostgreSQL Row-Level Security, TOTP two-factor login, and idle-session timeouts"
     ],
     "tech": [
       { "name": "Next.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
       { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-      { "name": "Supabase", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
       { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-      { "name": "Claude API", "icon": "https://cdn.simpleicons.org/claude/888888" }
+      { "name": "Supabase", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
+      { "name": "Vitest", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitest/vitest-original.svg" }
     ],
     "github": "https://github.com/danganhthuho/DevCore",
     "live": "https://devcore-livid.vercel.app/dashboard",

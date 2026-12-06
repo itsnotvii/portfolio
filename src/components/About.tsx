@@ -33,14 +33,14 @@ export default function About() {
             Born and raised in Kobe, Japan, I developed a passion for electronics and computers early on. In 2015, I moved to the United States to pursue my education.
           </p>
           <p className="font-body text-dim leading-relaxed">
-            I build full-stack web apps and like adding AI where it actually helps, from a marketplace that writes listings from a photo to an inventory system that forecasts demand. As a member of SJSU's Software and Computer Engineering Society (SCE), I built the AI facial recognition system that controls access to the club room door.
+            I build full-stack web apps and like adding AI where it actually helps, from a digit classifier that runs entirely in the browser to an inventory system that forecasts demand. As a software engineer with SJSU's Software and Computer Engineering Society (SCE), I built the frontend for the facial recognition system that now unlocks our office door.
           </p>
           <p className="font-body text-dim leading-relaxed">
             I'm fluent in English and Japanese, graduating in 2028, and looking for a software engineering internship for summer 2027.
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            {['SJSU · Class of 2028', 'Software Engineering', 'English / Japanese', 'SCE Member'].map((tag) => (
+            {['SJSU · Class of 2028', 'Software Engineering', 'English / Japanese', 'SCE Software Engineer'].map((tag) => (
               <span key={tag} className="font-mono text-[11px] text-dim px-3 py-1.5 border border-border">
                 {tag}
               </span>

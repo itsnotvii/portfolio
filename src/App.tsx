@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Projects from './components/Project'
@@ -7,8 +8,9 @@ import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-text">
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-bg text-text">
+        <Navbar />
         <main>
           <Hero />
           <div className="border-t border-border" />
@@ -19,6 +21,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
-    </div>
+      </div>
+    </MotionConfig>
   )
 }

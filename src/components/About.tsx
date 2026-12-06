@@ -1,18 +1,10 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-const timeline = [
-  { year: '2005', title: 'Born in Kobe, Japan', desc: 'Grew up surrounded by technology and developed an early passion for computers and electronics.' },
-  { year: '2015', title: 'Moved to the United States', desc: 'Relocated to pursue education and new opportunities.' },
-  { year: '2023', title: 'De Anza College', desc: 'Started studying Computer Science at De Anza Community College.' },
-  { year: '2025', title: 'San Jose State University', desc: 'Transferred to SJSU, majoring in Software Engineering.' },
-  { year: '2026', title: 'Open to Internships', desc: 'Actively building projects and looking for opportunities in software engineering.' },
-]
-
 export default function About() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-100px' })
-        
+
   return (
     <section id="about" className="py-32 px-6 max-w-5xl mx-auto">
       <h2 className="font-display font-bold text-4xl md:text-5xl text-text mb-16">About Me</h2>
@@ -26,12 +18,12 @@ export default function About() {
           className="md:col-span-2">
           <div className="aspect-[3/4] bg-surface border border-border overflow-hidden relative">
             <img src="/images/Profile.png" alt="Thomas Johnson"
-              className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700" />
+              className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-bg/40 to-transparent pointer-events-none" />
           </div>
         </motion.div>
 
-        {/* Text + Timeline */}
+        {/* Text */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -41,11 +33,14 @@ export default function About() {
             Born and raised in Kobe, Japan, I developed a passion for electronics and computers early on. In 2015, I moved to the United States to pursue my education.
           </p>
           <p className="font-body text-dim leading-relaxed">
-            I'm a passionate problem-solver — whether through code, design, or creative thinking. I'm driven to build things that are both functional and thoughtfully made.
+            I build full-stack web apps and like adding AI where it actually helps, from a marketplace that writes listings from a photo to an inventory system that forecasts demand. As a member of SJSU's Software and Computer Engineering Society (SCE), I built the AI facial recognition system that controls access to the club room door.
+          </p>
+          <p className="font-body text-dim leading-relaxed">
+            I'm fluent in English and Japanese, graduating in 2028, and looking for a software engineering internship for summer 2027.
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            {['San Jose State', 'Software Engineering', 'Kobe, Japan', 'Problem Solver'].map((tag) => (
+            {['SJSU · Class of 2028', 'Software Engineering', 'English / Japanese', 'SCE Member'].map((tag) => (
               <span key={tag} className="font-mono text-[11px] text-dim px-3 py-1.5 border border-border">
                 {tag}
               </span>
@@ -61,48 +56,13 @@ export default function About() {
               className="font-mono text-xs text-muted hover:text-accent transition-colors duration-200">
               LinkedIn ↗
             </a>
-          </div>
-
-          {/* Timeline */}
-          <div className="mt-8">
-            <p className="font-mono text-xs text-muted tracking-[0.25em] uppercase mb-6">Timeline</p>
-            <div className="relative">
-              {/* Vertical line */}
-              <div className="absolute left-[5px] top-2 bottom-2 w-px bg-border" />
-
-              <div className="flex flex-col gap-8">
-                {timeline.map((item, i) => (
-                  <TimelineItem key={i} item={item} index={i} />
-                ))}
-              </div>
-            </div>
+            <a href="/SWE_Resume.pdf" target="_blank" rel="noreferrer"
+              className="font-mono text-xs text-muted hover:text-accent transition-colors duration-200">
+              Resume ↗
+            </a>
           </div>
         </motion.div>
       </div>
     </section>
-  )
-}
-
-function TimelineItem({ item, index }: { item: typeof timeline[0]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -10 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="flex gap-6 pl-6 relative"
-    >
-      {/* Dot */}
-      <div className="absolute left-0 top-1.5 w-[11px] h-[11px] rounded-full border border-accent bg-bg" />
-
-      <div className="flex flex-col gap-1">
-        <span className="font-mono text-xs text-accent tracking-widest">{item.year}</span>
-        <span className="font-display font-semibold text-text text-sm">{item.title}</span>
-        <span className="font-body text-dim text-xs leading-relaxed">{item.desc}</span>
-      </div>
-    </motion.div>
   )
 }

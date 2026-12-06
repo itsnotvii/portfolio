@@ -53,18 +53,18 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div>
-                <label className="font-mono text-[11px] text-muted tracking-widest uppercase block mb-2">Name</label>
-                <input type="text" name="name" required placeholder="Your name"
+                <label className="font-mono text-[11px] text-muted tracking-widest uppercase block mb-2" htmlFor="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" required placeholder="Your name"
                   className="w-full bg-surface border border-border text-text placeholder-muted font-body text-sm px-4 py-3 focus:border-muted focus:outline-none transition-colors duration-200" />
               </div>
               <div>
-                <label className="font-mono text-[11px] text-muted tracking-widest uppercase block mb-2">Email</label>
-                <input type="email" name="email" required placeholder="your@email.com"
+                <label className="font-mono text-[11px] text-muted tracking-widest uppercase block mb-2" htmlFor="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" required placeholder="your@email.com"
                   className="w-full bg-surface border border-border text-text placeholder-muted font-body text-sm px-4 py-3 focus:border-muted focus:outline-none transition-colors duration-200" />
               </div>
               <div>
-                <label className="font-mono text-[11px] text-muted tracking-widest uppercase block mb-2">Message</label>
-                <textarea rows={5} name="message" required placeholder="What's on your mind?"
+                <label className="font-mono text-[11px] text-muted tracking-widest uppercase block mb-2" htmlFor="contact-message">Message</label>
+                <textarea rows={5} id="contact-message" name="message" required placeholder="What's on your mind?"
                   className="w-full bg-surface border border-border text-text placeholder-muted font-body text-sm px-4 py-3 focus:border-muted focus:outline-none transition-colors duration-200 resize-none" />
               </div>
 

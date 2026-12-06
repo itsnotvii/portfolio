@@ -27,6 +27,10 @@ export default function Navbar() {
               {link}
             </a>
           ))}
+          <a href="/SWE_Resume.pdf" target="_blank" rel="noreferrer"
+            className="font-mono text-sm text-dim hover:text-text transition-colors duration-200">
+            Resume
+          </a>
           <a href="https://github.com/itsnotvii" target="_blank" rel="noreferrer"
             className="font-mono text-xs px-4 py-2 border border-border text-dim hover:border-accent hover:text-accent transition-all duration-200">
             GitHub ↗
@@ -34,6 +38,7 @@ export default function Navbar() {
         </nav>
 
         <button className="md:hidden text-dim hover:text-text transition-colors"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}>
           <div className="flex flex-col gap-1.5 w-5">
             <span className={`block h-px bg-current transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
@@ -56,6 +61,11 @@ export default function Navbar() {
                   {link}
                 </a>
               ))}
+              <a href="/SWE_Resume.pdf" target="_blank" rel="noreferrer"
+                className="font-mono text-sm text-dim hover:text-text transition-colors"
+                onClick={() => setMenuOpen(false)}>
+                Resume ↗
+              </a>
             </div>
           </motion.nav>
         )}

@@ -35,7 +35,7 @@ const TERMINAL_LINES = [
   { type: 'cmd', text: 'education' },
   { type: 'out', text: 'sjsu — software engineering' },
   { type: 'cmd', text: 'skills' },
-  { type: 'out', text: 'java · react · typescript · tailwind' },
+  { type: 'out', text: 'typescript · react · next.js · python · pytorch · postgresql' },
   { type: 'cmd', text: 'origin' },
   { type: 'out', text: 'kobe, japan 🇯🇵' },
 ]
@@ -157,7 +157,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Main split */}
-      /<div className="flex-1 grid md:grid-cols-2 overflow-hidden">
+      <div className="flex-1 grid md:grid-cols-2 overflow-hidden">
 
         {/* Left — name */}
         <motion.div

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './ui/BrandIcons'
+import { GitHubIcon, LinkedInIcon } from './ui/BrandIcons'
 import { useLocalTime } from '../hooks/useLocalTime'
 import { profile, socials } from '../data/site'
 
@@ -16,7 +16,6 @@ const still = { initial: false as const }
 const SOCIAL_ICONS = [
   { ...socials.github, Icon: GitHubIcon },
   { ...socials.linkedin, Icon: LinkedInIcon },
-  { ...socials.instagram, Icon: InstagramIcon },
 ]
 
 export default function Hero() {
@@ -35,7 +34,7 @@ export default function Hero() {
       <div className="relative mx-auto flex min-h-[min(100svh,1000px)] max-w-page flex-col px-6 pt-36 md:pt-44">
         <div className="flex-1">
           <motion.a href="#contact" {...anim(0.05)}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-2.5 pr-3.5 text-[13px] text-muted backdrop-blur transition-colors hover:border-faint/50 hover:text-fg">
+            className="glass group inline-flex items-center gap-2.5 rounded-full py-1.5 pl-2.5 pr-3.5 text-[13px] text-muted transition-colors hover:text-fg">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -65,10 +64,10 @@ export default function Hero() {
               <ArrowUpRight className="h-4 w-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
             <span className="mx-1 hidden h-6 w-px bg-line sm:block" />
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               {SOCIAL_ICONS.map(({ label, href, Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg">
+                  className="glass flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:text-fg">
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
               ))}
@@ -78,13 +77,13 @@ export default function Hero() {
 
         {/* Quick facts strip */}
         <motion.dl {...anim(0.7)}
-          className="mb-8 mt-20 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          className="glass mb-8 mt-20 grid grid-cols-1 divide-y divide-fg/[0.07] rounded-3xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
             { k: 'Based in', v: profile.location, extra: `${time} local` },
             { k: 'From', v: profile.hometown, extra: 'English · 日本語' },
             { k: 'Studying', v: 'Software Engineering', extra: 'San José State · ’28' },
           ].map(({ k, v, extra }) => (
-            <div key={k} className="flex items-baseline justify-between gap-4 bg-bg/80 px-5 py-4 backdrop-blur">
+            <div key={k} className="flex items-baseline justify-between gap-4 px-6 py-5">
               <div>
                 <dt className="eyebrow mb-1">{k}</dt>
                 <dd className="text-sm text-fg">{v}</dd>

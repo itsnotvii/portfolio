@@ -73,7 +73,7 @@ function FeaturedCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="relative min-h-[360px] border-t border-line bg-surface-2/50 lg:border-l lg:border-t-0">
+      <div className="relative min-h-[360px] border-t border-fg/[0.06] bg-fg/[0.02] lg:border-l lg:border-t-0">
         <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-70" />
         {project.pipeline ? (
           <Pipeline steps={project.pipeline} />
@@ -89,7 +89,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <Spotlight className="group flex h-full flex-col">
       {project.image && (
-        <div className="relative border-b border-line bg-surface-2/50 px-6 pt-6 md:px-8 md:pt-8">
+        <div className="relative border-b border-fg/[0.06] bg-fg/[0.02] px-6 pt-6 md:px-8 md:pt-8">
           <Screenshot project={project} className="rounded-b-none border-b-0" clip />
         </div>
       )}
@@ -158,7 +158,7 @@ function TechList({ project }: { project: Project }) {
 function Links({ project }: { project: Project }) {
   if (!project.live && !project.github) return null
   return (
-    <div className="flex flex-wrap gap-2 border-t border-line pt-5">
+    <div className="flex flex-wrap gap-2 border-t border-fg/[0.07] pt-5">
       {project.live && (
         <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group !px-4 !py-2 !text-[13px]">
           Live demo

@@ -15,7 +15,6 @@ export const profile = {
 export const socials = {
   github: { label: 'GitHub', handle: '@itsnotvii', href: 'https://github.com/itsnotvii' },
   linkedin: { label: 'LinkedIn', handle: 'thomas-johnson', href: 'https://www.linkedin.com/in/thomas-johnson-821603327/' },
-  instagram: { label: 'Instagram', handle: '@tomtom_lowell', href: 'https://www.instagram.com/tomtom_lowell/' },
 } as const
 
 export const githubRepos = 'https://github.com/itsnotvii?tab=repositories'

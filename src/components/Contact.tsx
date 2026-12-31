@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, FileText, Loader2, Send } from 'lucide-react'
 import { formspreeEndpoint, profile, socials } from '../data/site'
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './ui/BrandIcons'
+import { GitHubIcon, LinkedInIcon } from './ui/BrandIcons'
 import Reveal from './ui/Reveal'
 import SectionHeader, { Em } from './ui/SectionHeader'
 
@@ -10,12 +10,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 const LINKS = [
   { ...socials.github, Icon: GitHubIcon },
   { ...socials.linkedin, Icon: LinkedInIcon },
-  { ...socials.instagram, Icon: InstagramIcon },
   { label: 'Resume', handle: 'PDF', href: profile.resume, Icon: FileText },
 ]
 
 const inputClass =
-  'w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-fg placeholder:text-faint transition-colors focus:border-faint focus:outline-none'
+  'w-full rounded-2xl border border-fg/[0.08] bg-fg/[0.03] px-4 py-3 text-sm text-fg shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)] placeholder:text-faint transition-colors focus:border-accent/50 focus:bg-fg/[0.05] focus:outline-none'
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
@@ -57,7 +56,7 @@ export default function Contact() {
               <li key={label}>
                 <a href={href} target="_blank" rel="noreferrer"
                   className="group flex items-center gap-4 border-b border-line py-4 transition-colors">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-faint/60 group-hover:text-fg">
+                  <span className="glass flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors group-hover:text-fg">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="flex-1 text-fg">{label}</span>

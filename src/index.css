@@ -3,22 +3,116 @@
 @tailwind utilities;
 
 @layer base {
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; background-color: #080808; }
-  body {
-    background-color: #080808;
-    color: #f0f0f0;
-    font-family: 'DM Sans', sans-serif;
-    -webkit-font-smoothing: antialiased;
+  :root {
+    --bg: 9 9 11;
+    --surface: 17 17 19;
+    --surface-2: 24 24 27;
+    --line: 39 39 42;
+    --fg: 244 244 245;
+    --muted: 161 161 170;
+    --faint: 130 130 140;
+    --accent: 255 99 64;
+    color-scheme: dark;
   }
-  ::selection { background: #e8e0d0; color: #080808; }
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: #080808; }
-  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+  :root.light {
+    --bg: 250 250 249;
+    --surface: 255 255 255;
+    --surface-2: 244 244 245;
+    --line: 228 228 231;
+    --fg: 9 9 11;
+    --muted: 82 82 91;
+    --faint: 107 107 116;
+    --accent: 204 61 28;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: rgb(var(--bg));
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+    color: rgb(var(--fg));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
+@layer components {
+  /* Subtle film grain over the whole page */
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Faint dotted grid that fades out toward the edges */
+  .dot-grid {
+    background-image: radial-gradient(rgb(var(--fg) / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  }
+
+  .card {
+    @apply relative rounded-2xl border border-line bg-surface;
+  }
+
+  /* Mouse-following glow; position is set by the Spotlight component */
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--accent) / 0.07), transparent 60%);
+  }
+  .spotlight:hover::after { opacity: 1; }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-faint;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-fg text-bg hover:bg-fg/85;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-fg hover:bg-surface-2;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/60 px-2.5 py-1 font-mono text-[11px] text-muted;
+  }
+}

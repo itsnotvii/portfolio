@@ -2,7 +2,10 @@
   {
     "id": 1,
     "title": "Facial Recognition Door Access",
-    "description": "A facial recognition door lock that replaced the physical key on the SJSU Software & Computer Engineering Society's office door. Built with an SCE team. I built the React/Node.js frontend.",
+    "context": "SJSU SCE · 2026",
+    "role": "Frontend engineer · team project",
+    "status": "In daily use",
+    "description": "A facial recognition door lock that replaced the physical key on the SJSU Software & Computer Engineering Society's office door. Members walk up, get recognized, and the door unlocks.",
     "bullets": [
       "Built the React/Node.js frontend for the system the club uses every day to unlock its office",
       "Collaborated on the FPGA pipeline: an AMD Kria KV260 running Vitis AI (VART) generates 512-dimensional face embeddings, matches them against PostgreSQL by cosine similarity, and unlocks the door through a FastAPI service"
@@ -13,12 +16,15 @@
       { "name": "FastAPI", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
       { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
       { "name": "Docker", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-      { "name": "AMD Kria KV260", "icon": "https://cdn.simpleicons.org/amd/888888" }
-    ]
+      { "name": "AMD Kria KV260", "icon": "https://cdn.simpleicons.org/amd/a1a1aa" }
+    ],
+    "pipeline": ["Camera", "Kria KV260 · VART", "512-d embedding", "Cosine match", "FastAPI", "Door unlocks"]
   },
   {
     "id": 2,
     "title": "Digit Classifier",
+    "context": "Solo project",
+    "role": "Model training, export & frontend",
     "description": "A CNN trained from scratch in PyTorch, exported to ONNX, and run entirely in the browser with no backend server. Draw a digit and get a real-time prediction.",
     "bullets": [
       "99.2% test accuracy on the 60,000-image MNIST dataset",
@@ -27,9 +33,9 @@
     "tech": [
       { "name": "PyTorch", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" },
       { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-      { "name": "ONNX", "icon": "https://cdn.simpleicons.org/onnx/888888" },
+      { "name": "ONNX", "icon": "https://cdn.simpleicons.org/onnx/a1a1aa" },
       { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-      { "name": "Vercel", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" }
+      { "name": "Vercel", "icon": "https://cdn.simpleicons.org/vercel/a1a1aa" }
     ],
     "github": "https://github.com/itsnotvii/digit-classifier",
     "live": "https://digit-classifier-ten.vercel.app",
@@ -38,13 +44,15 @@
   {
     "id": 3,
     "title": "DevCore Inventory Tracker",
+    "context": "CMPE 131 · 2026",
+    "role": "Developer · team project",
     "description": "A full-stack inventory platform for grocery stores with stock and expiry tracking, automated alerts, supplier reorders, and demand forecasting. Built with a team for CMPE 131 at SJSU.",
     "bullets": [
       "Per-product demand forecasting with weighted ridge regression, validated by 14-day holdout backtesting against a moving-average baseline",
       "Three-tier role-based access with PostgreSQL Row-Level Security, TOTP two-factor login, and idle-session timeouts"
     ],
     "tech": [
-      { "name": "Next.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
+      { "name": "Next.js", "icon": "https://cdn.simpleicons.org/nextdotjs/a1a1aa" },
       { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
       { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
       { "name": "Supabase", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },

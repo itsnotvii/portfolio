@@ -1,15 +1,29 @@
 # Thomas Johnson — Portfolio
 
-Personal portfolio site for Thomas Johnson, a Software Engineering student at San Jose State University.
+Personal portfolio site for Thomas Johnson, a Software Engineering student at San Jose State University (class of 2028).
+
+**Live site:** https://portfolio-rouge-sigma-75.vercel.app
+
+## Sections
+
+- **Hero:** name, tagline, internship status, resume and social links, plus a quick-facts strip with live San Jose time
+- **Work:** a featured project card (with an animated pipeline diagram when there's no screenshot) and a two-column grid of project cards in browser-window frames
+- **Experience:** roles from my resume, with SCE highlighted
+- **About:** a bento grid with photo, bio, location, languages, education and toolbox
+- **Contact:** a contact form (Formspree, with a spam trap) plus GitHub, LinkedIn, Instagram and resume links
+
+Also: a floating navbar that tracks the current section, a ⌘K / Ctrl+K command menu (the menu on phones), light and dark themes, and reduced-motion support.
 
 ## Tech stack
 
 - [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
 - [Vite](https://vite.dev)
 - [Tailwind CSS](https://tailwindcss.com)
-- [Framer Motion](https://motion.dev) for animations
+- [Framer Motion](https://motion.dev) for animations (respects the reduced-motion setting)
+- [Lucide](https://lucide.dev) icons
+- Fonts: Geist, Geist Mono and Instrument Serif (Google Fonts)
 - [Formspree](https://formspree.io) for the contact form
-- Deployed on [Vercel](https://vercel.com)
+- Deployed on [Vercel](https://vercel.com). Every push to `main` deploys to production.
 
 ## Getting started
 
@@ -24,14 +38,50 @@ npm run lint     # run ESLint
 ## Project structure
 
 ```
-public/            static files served as-is (images, resume PDF, favicon)
-src/components/    page sections: Navbar, Hero, Projects, About, Contact, Footer
-src/data/          projects.json — edit this to add or update projects
-src/types/         shared TypeScript types
+public/
+  images/          project screenshots and profile photo
+  SWE_Resume.pdf   resume linked from the site (replace this file to update it)
+  og.png           link preview image (1200×630)
+  favicon.svg
+src/
+  components/      page sections: Navbar, CommandMenu, Hero, Projects, Experience, About, Contact, Footer
+  components/ui/   shared pieces: Reveal (scroll animation), Spotlight (card glow), SectionHeader, brand icons
+  data/site.ts     profile, links, experience, education and skills
+  data/projects.json  the projects shown on the site
+  hooks/           theme, local time and active-section hooks
+  types/           shared TypeScript types
+index.html         page title, description, link preview tags, and theme setup
+src/index.css      color tokens for dark and light mode
+tailwind.config.js fonts and Tailwind colors (mapped to the CSS tokens)
 ```
 
-## Adding a project
+## Adding or editing a project
 
-Add an entry to `src/data/projects.json` with a `title`, `description`, `bullets`, a `tech` list (name + icon URL), and optional `github` and `live` links.
+Projects live in `src/data/projects.json`. The **first entry is the featured card**, shown full width with a visual beside the text. The rest fill a two-column grid below it.
+
+To change your experience, skills, links or status line, edit `src/data/site.ts`.
+
+```json
+{
+  "id": 4,
+  "title": "Project Name",
+  "context": "Solo project",
+  "role": "Full-stack developer",
+  "status": "In daily use",
+  "description": "One or two sentences on what it is.",
+  "bullets": ["Short highlight", "Another short highlight"],
+  "tech": [
+    { "name": "React", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" }
+  ],
+  "github": "https://github.com/...",
+  "live": "https://...",
+  "image": "/images/Project_Name.png"
+}
+```
+
+- `context`, `role`, `status`, `github`, `live` and `image` are optional. A card with no links hides its button row.
+- For a project without a screenshot, add `"pipeline": ["Step 1", "Step 2", ...]` to draw an animated flow diagram instead.
+- Put screenshots in `public/images/`. Widescreen (16:9) images fit the cards best.
+- Tech icons come from [Devicon](https://devicon.dev). For anything Devicon doesn't have, use [Simple Icons](https://simpleicons.org), e.g. `https://cdn.simpleicons.org/onnx/888888`.
 
 My girlfriend did this!

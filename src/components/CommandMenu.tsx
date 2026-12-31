@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Briefcase, FileText, FolderGit2, Home, Mail, Moon, Search, Sun, User } from 'lucide-react'
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './ui/BrandIcons'
+import { GitHubIcon, LinkedInIcon } from './ui/BrandIcons'
 import { useTheme } from '../hooks/useTheme'
 import { profile, socials } from '../data/site'
 
@@ -42,7 +42,6 @@ export default function CommandMenu() {
     { id: 'resume', group: 'Links', label: 'Resume', icon: <FileText className="h-4 w-4" />, external: true, run: open(profile.resume) },
     { id: 'github', group: 'Links', label: 'GitHub', icon: <GitHubIcon />, external: true, run: open(socials.github.href) },
     { id: 'linkedin', group: 'Links', label: 'LinkedIn', icon: <LinkedInIcon />, external: true, run: open(socials.linkedin.href) },
-    { id: 'instagram', group: 'Links', label: 'Instagram', icon: <InstagramIcon />, external: true, run: open(socials.instagram.href) },
     {
       id: 'theme', group: 'Settings',
       label: `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`,
@@ -108,15 +107,15 @@ export default function CommandMenu() {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
         >
-          <div className="absolute inset-0 bg-bg/60 backdrop-blur-sm" onClick={close} />
+          <div className="absolute inset-0 bg-bg/40 backdrop-blur-[3px]" onClick={close} />
 
           <motion.div
             role="dialog" aria-modal="true" aria-label="Command menu"
             initial={{ opacity: 0, scale: 0.97, y: -8 }} animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/30"
+            className="glass-strong relative w-full max-w-lg overflow-hidden rounded-3xl"
           >
-            <div className="flex items-center gap-3 border-b border-line px-4">
+            <div className="flex items-center gap-3 border-b border-fg/[0.08] px-4">
               <Search className="h-4 w-4 shrink-0 text-faint" />
               <input
                 ref={inputRef}
@@ -146,8 +145,8 @@ export default function CommandMenu() {
                         type="button"
                         onMouseEnter={() => setIndex(filtered.indexOf(item))}
                         onClick={() => runItem(item)}
-                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
-                          selected ? 'bg-surface-2 text-fg' : 'text-muted'
+                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                          selected ? 'bg-fg/[0.07] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]' : 'text-muted'
                         }`}
                       >
                         <span className={selected ? 'text-accent' : 'text-faint'}>{item.icon}</span>

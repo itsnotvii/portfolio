@@ -10,7 +10,7 @@ Personal portfolio site for Thomas Johnson, a Software Engineering student at Sa
 - **Work:** a featured project card (with an animated pipeline diagram when there's no screenshot) and a two-column grid of project cards in browser-window frames
 - **Experience:** roles from my resume, with SCE highlighted
 - **About:** a bento grid with photo, bio, location, languages, education and toolbox
-- **Contact:** a contact form (Formspree, with a spam trap) plus GitHub, LinkedIn, Instagram and resume links
+- **Contact:** a contact form (Formspree, with a spam trap) plus GitHub, LinkedIn and resume links
 
 Also: a floating navbar that tracks the current section, a ⌘K / Ctrl+K command menu (the menu on phones), light and dark themes, and reduced-motion support.
 

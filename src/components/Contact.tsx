@@ -14,7 +14,7 @@ const LINKS = [
 ]
 
 const inputClass =
-  'w-full rounded-2xl border border-fg/[0.08] bg-fg/[0.03] px-4 py-3 text-sm text-fg shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)] placeholder:text-faint transition-colors focus:border-accent/50 focus:bg-fg/[0.05] focus:outline-none'
+  'w-full rounded-2xl border border-fg/[0.08] bg-fg/[0.03] px-4 py-3 text-sm text-fg shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)] placeholder:text-faint transition-colors focus:border-fg/40 focus:bg-fg/[0.05] focus:outline-none'
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
@@ -72,7 +72,7 @@ export default function Contact() {
           <div className="card p-6 md:p-8">
             {status === 'sent' ? (
               <div className="flex min-h-[340px] flex-col items-center justify-center gap-4 text-center" role="status">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-fg text-bg">
                   <Check className="h-5 w-5" />
                 </span>
                 <div>

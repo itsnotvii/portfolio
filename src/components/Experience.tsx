@@ -17,7 +17,7 @@ export default function Experience() {
                 </p>
                 {job.end === 'Present' && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-muted md:mt-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Current
+                    <span className="h-1.5 w-1.5 rounded-full bg-fg" /> Current
                   </span>
                 )}
               </div>
@@ -26,7 +26,7 @@ export default function Experience() {
                 <h3 className={`font-semibold tracking-[-0.02em] text-fg ${job.highlight ? 'text-2xl' : 'text-lg'}`}>
                   {job.title}
                   <span className="text-faint"> · </span>
-                  <span className={job.highlight ? 'text-accent' : 'text-muted'}>{job.orgShort ?? job.org}</span>
+                  <span className={job.highlight ? 'text-chrome' : 'text-muted'}>{job.orgShort ?? job.org}</span>
                 </h3>
                 <p className="mt-1 text-sm text-faint">
                   {job.orgShort ? `${job.org} · ` : ''}{job.location}

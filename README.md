@@ -45,13 +45,13 @@ public/
   favicon.svg
 src/
   components/      page sections: Navbar, CommandMenu, Hero, Projects, Experience, About, Contact, Footer
-  components/ui/   shared pieces: Reveal (scroll animation), Spotlight (card glow), SectionHeader, brand icons
+  components/ui/   shared pieces: Reveal (scroll animation), Spotlight (card hover sheen), SectionHeader, brand icons
   data/site.ts     profile, links, experience, education and skills
   data/projects.json  the projects shown on the site
   hooks/           theme, local time and active-section hooks
   types/           shared TypeScript types
 index.html         page title, description, link preview tags, and theme setup
-src/index.css      color tokens for dark and light mode
+src/index.css      monochrome color tokens, glass surfaces and chrome text for dark and light mode
 tailwind.config.js fonts and Tailwind colors (mapped to the CSS tokens)
 ```
 

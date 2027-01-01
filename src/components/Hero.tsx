@@ -38,10 +38,10 @@ export default function Hero() {
           alt="San Francisco at dusk from Twin Peaks: Market Street lit up, running toward downtown and Salesforce Tower"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_5%]"
         />
         {/* Shade the sky and the bottom edge so white type stays readable */}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/0 via-35% to-black/80" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/0 via-30% to-black/75" />
 
         <div className="relative pt-12">
           <motion.div {...f(0.2)} className="border-b border-white/40">
@@ -57,8 +57,14 @@ export default function Hero() {
 
         {/* Name, at the bottom so the skyline above stays clear */}
         <div className="relative mt-auto">
-          <h1 className="display overflow-hidden whitespace-nowrap px-[0.6cqw] pb-[1.2cqw] text-[10.55cqw] font-extrabold leading-[0.85] tracking-[-0.055em]">
-            <motion.span {...r(0.3)} className="block">{profile.name}</motion.span>
+          {/* Two stacked lines, as wide as the screen; capped by height so the skyline always shows */}
+          <h1 aria-label={profile.name}
+            className="display whitespace-nowrap px-[0.6cqw] pb-[1cqw] text-[length:min(20.55cqw,38svh)] font-extrabold leading-[0.82] tracking-[-0.055em]">
+            {profile.name.split(' ').map((word, i) => (
+              <span key={word} aria-hidden="true" className="block overflow-hidden pb-[0.03em]">
+                <motion.span {...r(0.3 + i * 0.12)} className="block">{word}</motion.span>
+              </span>
+            ))}
           </h1>
         </div>
 

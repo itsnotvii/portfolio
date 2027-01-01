@@ -6,7 +6,7 @@ Personal portfolio site for Thomas Johnson, a Software Engineering student at Sa
 
 ## Sections
 
-- **Hero:** name, San Francisco skyline photo (King of Hearts, CC BY-SA 3.0, via Wikimedia Commons), tagline, internship status, resume and social links, plus a quick-facts strip with live Bay Area time
+- **Hero:** name, full-screen San Francisco skyline photo with the name over it (Alexey Komarov, CC BY-SA 4.0, via Wikimedia Commons; credited in the hero and footer), tagline, internship status, resume and social links, plus a quick-facts strip with live Bay Area time
 - **Work:** a featured project card (with an animated pipeline diagram when there's no screenshot) and a two-column grid of project cards in browser-window frames
 - **Experience:** roles from my resume, with SCE highlighted
 - **About:** a bento grid with photo, bio, location, languages, education and toolbox

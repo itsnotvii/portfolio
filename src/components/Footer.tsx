@@ -1,4 +1,4 @@
-import { profile, sourceRepo } from '../data/site'
+import { heroPhoto, profile, sourceRepo } from '../data/site'
 import { useLocalTime } from '../hooks/useLocalTime'
 import Barcode from './ui/Barcode'
 
@@ -12,6 +12,12 @@ export default function Footer() {
           <div>
             <p className="text-muted">Design & code</p>
             <p>{profile.name}</p>
+            <p className="mt-2 text-muted">
+              Skyline photo:{' '}
+              <a href={heroPhoto.source} target="_blank" rel="noreferrer" className="hover:text-fg hover:underline">{heroPhoto.author}</a>
+              {' / '}
+              <a href={heroPhoto.licenseUrl} target="_blank" rel="noreferrer" className="hover:text-fg hover:underline">{heroPhoto.license}</a>
+            </p>
           </div>
           <div>
             <p className="text-muted">Local time</p>

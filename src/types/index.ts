@@ -20,4 +20,8 @@ export interface Project {
   image?: string
   /** Steps drawn as an animated pipeline when there is no screenshot */
   pipeline?: string[]
+  /** Label on the last pipeline step before and after it lights up, e.g. ["Locked", "Unlocked"] */
+  pipelineStates?: [string, string]
+  /** One line under the pipeline diagram */
+  pipelineCaption?: string
 }

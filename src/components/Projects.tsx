@@ -10,7 +10,10 @@ const projects = projectsData as Project[]
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function Projects() {
-  const [featured, ...rest] = projects
+  // Projects with a system diagram get a full-width card; the rest share a two-column grid.
+  const wide = projects.filter((p) => p.pipeline)
+  const grid = projects.filter((p) => !p.pipeline)
+  const n = (p: Project) => projects.indexOf(p) + 1
 
   return (
     <section id="work" className="mx-auto max-w-page px-4 py-20 md:px-6 md:py-28">
@@ -18,15 +21,15 @@ export default function Projects() {
         meta={`${pad(projects.length)} entries · team & solo`} />
 
       <div className="flex flex-col gap-6 md:gap-8">
-        {featured && (
-          <Reveal>
-            <FeaturedCard project={featured} />
+        {wide.map((project, i) => (
+          <Reveal key={project.id}>
+            <WideCard project={project} n={n(project)} featured={n(project) === 1} flip={i % 2 === 1} />
           </Reveal>
-        )}
+        ))}
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-          {rest.map((project, i) => (
+          {grid.map((project, i) => (
             <Reveal key={project.id} delay={i * 0.08} className="h-full">
-              <ProjectCard project={project} n={i + 2} />
+              <ProjectCard project={project} n={n(project)} />
             </Reveal>
           ))}
         </div>
@@ -45,11 +48,12 @@ export default function Projects() {
 
 /* ---------- Cards ---------- */
 
-function FeaturedCard({ project }: { project: Project }) {
+/** Full-width card: write-up on one side, system diagram on the other (sides alternate). */
+function WideCard({ project, n, featured, flip }: { project: Project; n: number; featured?: boolean; flip?: boolean }) {
   return (
-    <article className="grid border border-fg lg:grid-cols-[1.2fr_1fr]">
-      <div className="flex flex-col gap-6 p-5 md:p-8">
-        <Head project={project} n={1} featured />
+    <article className={`grid border border-fg ${flip ? 'lg:grid-cols-[1fr_1.2fr]' : 'lg:grid-cols-[1.2fr_1fr]'}`}>
+      <div className={`flex flex-col gap-6 p-5 md:p-8 ${flip ? 'lg:order-2' : ''}`}>
+        <Head project={project} n={n} featured={featured} large />
         <p className="max-w-2xl text-lg leading-snug">{project.description}</p>
         <Bullets items={project.bullets} />
         <div className="mt-auto flex flex-col gap-5">
@@ -58,12 +62,8 @@ function FeaturedCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="relative border-t border-fg bg-fg/[0.03] lg:border-l lg:border-t-0">
-        {project.pipeline ? (
-          <Pipeline steps={project.pipeline} />
-        ) : project.image ? (
-          <Screenshot project={project} n={1} />
-        ) : null}
+      <div className={`relative border-t border-fg bg-fg/[0.03] lg:border-t-0 ${flip ? 'lg:order-1 lg:border-r' : 'lg:border-l'}`}>
+        {project.pipeline && <Pipeline project={project} steps={project.pipeline} />}
       </div>
     </article>
   )
@@ -88,7 +88,7 @@ function ProjectCard({ project, n }: { project: Project; n: number }) {
 
 /* ---------- Pieces ---------- */
 
-function Head({ project, n, featured }: { project: Project; n: number; featured?: boolean }) {
+function Head({ project, n, featured, large }: { project: Project; n: number; featured?: boolean; large?: boolean }) {
   return (
     <header className="flex flex-col gap-4">
       <div className="label flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -102,7 +102,7 @@ function Head({ project, n, featured }: { project: Project; n: number; featured?
           </span>
         )}
       </div>
-      <h3 className={`display ${featured ? 'text-[clamp(2rem,3.8vw,3.5rem)]' : 'text-[clamp(1.75rem,2.6vw,2.25rem)]'}`}>
+      <h3 className={`display ${large ? 'text-[clamp(2rem,3.8vw,3.5rem)]' : 'text-[clamp(1.75rem,2.6vw,2.25rem)]'}`}>
         {project.title}
       </h3>
     </header>
@@ -182,8 +182,9 @@ function Screenshot({ project, n }: { project: Project; n: number }) {
   )
 }
 
-/** How a face becomes an unlocked door, lit up one stage at a time. */
-function Pipeline({ steps }: { steps: string[] }) {
+/** How a request moves through the system, lit up one stage at a time. */
+function Pipeline({ project, steps }: { project: Project; steps: string[] }) {
+  const [before, after] = project.pipelineStates ?? ['Waiting', 'Done']
   const reduce = useReducedMotion()
   const [active, setActive] = useState(reduce ? steps.length - 1 : 0)
 
@@ -210,14 +211,16 @@ function Pipeline({ steps }: { steps: string[] }) {
               }`}>
                 <span className="label w-12 shrink-0 border-r border-current py-2.5 text-center opacity-70">{pad(i + 1)}</span>
                 <span className="px-3 text-sm font-semibold uppercase">{step}</span>
-                {last && <span className="label ml-auto px-3">{lit ? 'Unlocked' : 'Locked'}</span>}
+                {last && <span className="label ml-auto px-3">{lit ? after : before}</span>}
               </div>
               {!last && <span aria-hidden="true" className="ml-6 h-3 w-px bg-fg" />}
             </li>
           )
         })}
       </ol>
-      <p className="label border-t border-fg pt-2 text-muted">Walk up → get recognized → door unlocks</p>
+      {project.pipelineCaption && (
+        <p className="label border-t border-fg pt-2 text-muted">{project.pipelineCaption}</p>
+      )}
     </div>
   )
 }

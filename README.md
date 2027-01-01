@@ -7,7 +7,7 @@ Personal portfolio site for Thomas Johnson, a Software Engineering student at Sa
 ## Sections
 
 - **Hero:** name, full-screen San Francisco skyline photo with the name over it (Alexey Komarov, CC BY-SA 4.0, via Wikimedia Commons; credited in the hero and footer), tagline, internship status, resume and social links, plus a quick-facts strip with live Bay Area time
-- **Work:** a featured project card (with an animated pipeline diagram when there's no screenshot) and a two-column grid of project cards in browser-window frames
+- **Work:** full-width cards with an animated system diagram for projects that have a `pipeline`, then a two-column grid of project cards with screenshots
 - **Experience:** roles from my resume, with SCE highlighted
 - **About:** a bento grid with photo, bio, location, languages, education and toolbox
 - **Contact:** a contact form (Formspree, with a spam trap) plus GitHub, LinkedIn and resume links
@@ -80,7 +80,7 @@ To change your experience, skills, links or status line, edit `src/data/site.ts`
 ```
 
 - `context`, `role`, `status`, `github`, `live` and `image` are optional. A card with no links hides its button row.
-- For a project without a screenshot, add `"pipeline": ["Step 1", "Step 2", ...]` to draw an animated flow diagram instead.
+- For a project without a screenshot, add `"pipeline": ["Step 1", "Step 2", ...]` to give it a full-width card with an animated flow diagram. Optional: `"pipelineStates": ["Locked", "Unlocked"]` labels the last step before and after it lights up, and `"pipelineCaption"` adds a line under the diagram.
 - Put screenshots in `public/images/`. Widescreen (16:9) images fit the cards best.
 - Tech icons come from [Devicon](https://devicon.dev). For anything Devicon doesn't have, use [Simple Icons](https://simpleicons.org), e.g. `https://cdn.simpleicons.org/onnx/888888`.
 

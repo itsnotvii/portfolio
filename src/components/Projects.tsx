@@ -121,7 +121,7 @@ function Meta({ project, featured }: { project: Project; featured?: boolean }) {
       {project.context && <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{project.context}</span>}
       {project.status && (
         <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] text-muted">
-          <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-fg" />
+          <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
           {project.status}
         </span>
       )}
@@ -147,7 +147,7 @@ function TechList({ project }: { project: Project }) {
     <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
       {project.tech.map((t) => (
         <li key={t.name} className="chip">
-          <img src={t.icon} alt="" loading="lazy" className="h-3 w-3 object-contain grayscale transition duration-500 group-hover:grayscale-0" />
+          <img src={t.icon} alt="" loading="lazy" className="h-3 w-3 object-contain" />
           {t.name}
         </li>
       ))}
@@ -188,7 +188,7 @@ function Screenshot({ project, className = '', clip }: { project: Project; class
       </div>
       <div className={clip ? 'aspect-[16/9] overflow-hidden' : 'h-[calc(100%-29px)] overflow-hidden'}>
         <img src={project.image} alt={`${project.title} screenshot`} loading="lazy"
-          className="h-full w-full object-cover object-top grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0" />
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
       </div>
     </div>
   )
@@ -229,7 +229,7 @@ function Pipeline({ steps }: { steps: string[] }) {
             <li key={step} className="relative flex items-center gap-4 py-2.5">
               <span className={`relative z-10 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border font-mono text-[11px] transition-all duration-500 ${
                 lit
-                  ? last ? 'border-fg bg-fg text-bg' : 'border-fg/50 bg-surface text-fg'
+                  ? last ? 'border-emerald-500 bg-emerald-500 text-white shadow-[0_0_0_4px_rgb(16_185_129/0.15)]' : 'border-fg/50 bg-surface text-fg'
                   : 'border-line bg-surface text-faint'
               }`}>
                 {last ? <LockOpen className="h-3.5 w-3.5" /> : String(i + 1).padStart(2, '0')}

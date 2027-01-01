@@ -17,7 +17,7 @@ export default function Experience() {
                 </p>
                 {job.end === 'Present' && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-muted md:mt-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-fg" /> Current
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Current
                   </span>
                 )}
               </div>

@@ -72,7 +72,7 @@ export default function Contact() {
           <div className="card p-6 md:p-8">
             {status === 'sent' ? (
               <div className="flex min-h-[340px] flex-col items-center justify-center gap-4 text-center" role="status">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-fg text-bg">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
                   <Check className="h-5 w-5" />
                 </span>
                 <div>

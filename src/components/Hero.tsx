@@ -34,8 +34,8 @@ export default function Hero() {
           <motion.a href="#contact" {...anim(0.05)}
             className="glass group inline-flex items-center gap-2.5 rounded-full py-1.5 pl-2.5 pr-3.5 text-[13px] text-muted transition-colors hover:text-fg">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-fg opacity-50" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-fg" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
             {profile.status}
             <ArrowUpRight className="h-3.5 w-3.5 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -18,7 +18,7 @@ export default function About() {
         <Reveal className="md:col-span-2 md:row-span-2">
           <div className="card group relative h-full min-h-[380px] overflow-hidden">
             <img src={profile.photo} alt={profile.name}
-              className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.08] transition duration-700 group-hover:grayscale-0" />
+              className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
               <div>

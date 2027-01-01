@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useXray } from '../hooks/useXray'
 import { useLocalTime } from '../hooks/useLocalTime'
 import { heroPhoto as SKYLINE, profile, socials } from '../data/site'
 
@@ -23,6 +25,9 @@ export default function Hero() {
   const reduce = useReducedMotion()
   const r = (d: number) => (reduce ? still : rise(d))
   const f = (d: number) => (reduce ? still : fade(d))
+  const nameRef = useRef<HTMLHeadingElement>(null)
+  const words = profile.name.split(' ')
+  useXray(nameRef, !reduce)
 
   return (
     <section id="home">
@@ -58,13 +63,24 @@ export default function Hero() {
         {/* Name, at the bottom so the skyline above stays clear */}
         <div className="relative mt-auto">
           {/* Two stacked lines, as wide as the screen; capped by height so the skyline always shows */}
-          <h1 aria-label={profile.name}
-            className="display whitespace-nowrap px-[0.6cqw] pb-[1cqw] text-[length:min(20.55cqw,38svh)] font-extrabold leading-[0.82] tracking-[-0.055em]">
-            {profile.name.split(' ').map((word, i) => (
-              <span key={word} aria-hidden="true" className="block overflow-hidden pb-[0.03em]">
-                <motion.span {...r(0.3 + i * 0.12)} className="block">{word}</motion.span>
-              </span>
-            ))}
+          <h1 ref={nameRef} aria-label={profile.name}
+            className="xray display relative whitespace-nowrap text-[length:min(20.55cqw,38svh)] font-extrabold leading-[0.82] tracking-[-0.055em]">
+            {/* Solid copy; the x-ray lens masks a hole in it… */}
+            <span aria-hidden="true" className="xray-solid block px-[0.6cqw] pb-[1cqw]">
+              {words.map((word, i) => (
+                <span key={word} className="block overflow-hidden pb-[0.03em]">
+                  <motion.span {...r(0.3 + i * 0.12)} className="block">{word}</motion.span>
+                </span>
+              ))}
+            </span>
+            {/* …revealing this hollow outline copy, stacked exactly on top */}
+            <span aria-hidden="true" className="xray-outline absolute inset-0 block px-[0.6cqw] pb-[1cqw]">
+              {words.map((word, i) => (
+                <span key={word} className="block overflow-hidden pb-[0.03em]">
+                  <motion.span {...r(0.3 + i * 0.12)} className="block">{word}</motion.span>
+                </span>
+              ))}
+            </span>
           </h1>
         </div>
 

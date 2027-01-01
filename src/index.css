@@ -106,6 +106,20 @@
     @apply inline-flex items-center gap-1.5 border border-fg px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.04em];
   }
 
+  /* Hero name "x-ray lens": a soft circular hole in the solid name (position and
+     size set by useXray) reveals the hollow outline copy and the photo behind it */
+  .xray-solid {
+    -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 0) var(--my, 0), transparent 45%, #000 100%);
+    mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 0) var(--my, 0), transparent 45%, #000 100%);
+  }
+  .xray-outline {
+    color: transparent;
+    -webkit-text-stroke: 0.012em #fff;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 0) var(--my, 0), #000 60%, transparent 100%);
+    mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 0) var(--my, 0), #000 60%, transparent 100%);
+  }
+
   /* Hard offset shadow, like a printed sticker */
   .offset {
     box-shadow: 6px 6px 0 0 rgb(var(--fg));

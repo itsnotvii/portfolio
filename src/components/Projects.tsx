@@ -58,7 +58,7 @@ export default function Projects() {
 
 function FeaturedCard({ project }: { project: Project }) {
   return (
-    <Spotlight className="grid lg:grid-cols-[1.05fr_1fr]">
+    <Spotlight className="group grid lg:grid-cols-[1.05fr_1fr]">
       <div className="flex flex-col gap-6 p-7 md:p-10">
         <Meta project={project} featured />
         <div>
@@ -116,7 +116,7 @@ function Meta({ project, featured }: { project: Project; featured?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {featured && (
-        <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[11px] text-accent">Featured</span>
+        <span className="rounded-full bg-fg px-2.5 py-1 font-mono text-[11px] font-medium text-bg">Featured</span>
       )}
       {project.context && <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{project.context}</span>}
       {project.status && (
@@ -134,7 +134,7 @@ function Bullets({ items, small }: { items: string[]; small?: boolean }) {
     <ul className="flex flex-col gap-2.5">
       {items.map((b) => (
         <li key={b} className={`flex gap-3 leading-relaxed text-muted ${small ? 'text-[13px]' : 'text-sm'}`}>
-          <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-accent/70" />
+          <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-fg/50" />
           {b}
         </li>
       ))}
@@ -229,7 +229,7 @@ function Pipeline({ steps }: { steps: string[] }) {
             <li key={step} className="relative flex items-center gap-4 py-2.5">
               <span className={`relative z-10 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border font-mono text-[11px] transition-all duration-500 ${
                 lit
-                  ? last ? 'border-accent bg-accent text-white shadow-[0_0_24px_rgb(var(--accent)/0.5)]' : 'border-accent/60 bg-surface text-accent'
+                  ? last ? 'border-emerald-500 bg-emerald-500 text-white shadow-[0_0_0_4px_rgb(16_185_129/0.15)]' : 'border-fg/50 bg-surface text-fg'
                   : 'border-line bg-surface text-faint'
               }`}>
                 {last ? <LockOpen className="h-3.5 w-3.5" /> : String(i + 1).padStart(2, '0')}

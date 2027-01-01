@@ -26,7 +26,7 @@ export default function Experience() {
                 <h3 className={`font-semibold tracking-[-0.02em] text-fg ${job.highlight ? 'text-2xl' : 'text-lg'}`}>
                   {job.title}
                   <span className="text-faint"> · </span>
-                  <span className={job.highlight ? 'text-accent' : 'text-muted'}>{job.orgShort ?? job.org}</span>
+                  <span className={job.highlight ? 'text-chrome' : 'text-muted'}>{job.orgShort ?? job.org}</span>
                 </h3>
                 <p className="mt-1 text-sm text-faint">
                   {job.orgShort ? `${job.org} · ` : ''}{job.location}

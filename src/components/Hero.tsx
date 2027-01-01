@@ -26,10 +26,8 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative overflow-hidden">
-      {/* Background: dotted grid and a soft accent glow */}
+      {/* Background: dotted grid */}
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
-      <div aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-accent/[0.12] blur-[120px]" />
 
       <div className="relative mx-auto flex min-h-[min(100svh,1000px)] max-w-page flex-col px-6 pt-36 md:pt-44">
         <div className="flex-1">
@@ -44,8 +42,8 @@ export default function Hero() {
           </motion.a>
 
           <h1 className="mt-8 text-[clamp(3.25rem,11vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.055em] text-fg">
-            <motion.span {...anim(0.15)} className="block">{first}</motion.span>
-            <motion.span {...anim(0.25)} className="block text-fg/90">{last}</motion.span>
+            <motion.span {...anim(0.15)} className="text-chrome block pb-[0.04em]">{first}</motion.span>
+            <motion.span {...anim(0.25)} className="text-chrome block pb-[0.06em]">{last}</motion.span>
           </h1>
 
           <motion.p {...anim(0.4)}

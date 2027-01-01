@@ -1,29 +1,38 @@
-import { ArrowUp } from 'lucide-react'
 import { profile, sourceRepo } from '../data/site'
 import { useLocalTime } from '../hooks/useLocalTime'
+import Barcode from './ui/Barcode'
 
 export default function Footer() {
   const time = useLocalTime(profile.timeZone)
 
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-page flex-col gap-6 px-6 py-10 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p className="font-mono text-xs">San Jose · {time}</p>
-        <div className="flex items-center gap-5">
-          <a href={sourceRepo} target="_blank" rel="noreferrer" className="transition-colors hover:text-fg">
-            Source
-          </a>
-          <a href="#home" className="group inline-flex items-center gap-1.5 transition-colors hover:text-fg">
-            Back to top <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-          </a>
+    <footer className="overflow-hidden">
+      <div className="mx-auto max-w-page px-4 md:px-6">
+        <div className="label grid grid-cols-2 gap-y-4 border-b-2 border-fg py-6 md:grid-cols-4 md:items-end">
+          <div>
+            <p className="text-muted">Design & code</p>
+            <p>{profile.name}</p>
+          </div>
+          <div>
+            <p className="text-muted">Local time</p>
+            <p>San Jose — {time}</p>
+          </div>
+          <div className="flex gap-6">
+            <a href={sourceRepo} target="_blank" rel="noreferrer" className="border-b border-fg hover:text-accent">Source ↗</a>
+            <a href="#home" className="border-b border-fg hover:text-accent">Back to top ↑</a>
+          </div>
+          <div className="flex items-center justify-end gap-4">
+            <span className="text-muted">© {new Date().getFullYear()}</span>
+            <Barcode className="h-8" />
+          </div>
         </div>
-      </div>
-      {/* Oversized wordmark */}
-      <div aria-hidden="true" className="mx-auto max-w-page overflow-hidden px-6">
-        <p className="translate-y-[24%] select-none whitespace-nowrap text-center text-[clamp(2.75rem,10.5vw,9.5rem)] font-semibold leading-none tracking-[-0.06em] text-fg/[0.05]">
-          Thomas Johnson
-        </p>
+
+        {/* Oversized wordmark, cropped at the page edge */}
+        <div aria-hidden="true" className="[container-type:inline-size]">
+          <p className="display -mb-[0.2em] select-none whitespace-nowrap pt-4 text-[10.7cqw] leading-none tracking-[-0.06em]">
+            Thomas Johnson
+          </p>
+        </div>
       </div>
     </footer>
   )

@@ -13,7 +13,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="grain relative isolate min-h-screen">
         <a href="#work"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:text-black">
           Skip to content
         </a>
         <Navbar />

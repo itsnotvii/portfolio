@@ -1,32 +1,31 @@
 import type { ReactNode } from 'react'
 import Reveal from './Reveal'
 
-/** Numbered eyebrow plus a heading, with an optional element on the right. */
+/** Huge condensed section number beside an uppercase headline, ruled off below. */
 export default function SectionHeader({
   index,
   label,
   title,
-  aside,
+  meta,
 }: {
   index: string
   label: string
   title: ReactNode
-  aside?: ReactNode
+  meta?: ReactNode
 }) {
   return (
-    <Reveal className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p className="eyebrow mb-4">
-          <span className="text-fg">{index}</span> <span className="mx-1.5 text-faint/50">/</span> {label}
-        </p>
-        <h2 className="text-4xl font-semibold tracking-[-0.03em] text-fg md:text-5xl">{title}</h2>
+    <Reveal className="mb-10 grid border-b-2 border-fg pb-6 md:mb-14 md:grid-cols-12 md:gap-6">
+      <p aria-hidden="true"
+        className="display condensed text-[clamp(6rem,16vw,14rem)] leading-[0.78] tracking-[-0.02em] md:col-span-3">
+        {index}
+      </p>
+      <div className="mt-6 flex flex-col justify-between gap-6 md:col-span-9 md:mt-0">
+        <div className="label flex flex-wrap justify-between gap-2">
+          <span><span className="text-accent">■</span> {index} / {label}</span>
+          {meta && <span className="text-muted">{meta}</span>}
+        </div>
+        <h2 className="display text-[clamp(2.75rem,7.5vw,7rem)]">{title}</h2>
       </div>
-      {aside}
     </Reveal>
   )
-}
-
-/** The serif italic accent used for one word in each heading. */
-export function Em({ children }: { children: ReactNode }) {
-  return <em className="text-chrome pr-[0.08em] font-serif font-normal italic tracking-normal">{children}</em>
 }

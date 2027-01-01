@@ -21,7 +21,7 @@ Also: a floating navbar that tracks the current section, a ⌘K / Ctrl+K command
 - [Tailwind CSS](https://tailwindcss.com)
 - [Framer Motion](https://motion.dev) for animations (respects the reduced-motion setting)
 - [Lucide](https://lucide.dev) icons
-- Fonts: Geist, Geist Mono and Instrument Serif (Google Fonts)
+- Fonts: Archivo (variable width, for the big brutalist headlines) and Geist Mono (Google Fonts)
 - [Formspree](https://formspree.io) for the contact form
 - Deployed on [Vercel](https://vercel.com). Every push to `main` deploys to production.
 
@@ -45,13 +45,13 @@ public/
   favicon.svg
 src/
   components/      page sections: Navbar, CommandMenu, Hero, Projects, Experience, About, Contact, Footer
-  components/ui/   shared pieces: Reveal (scroll animation), Spotlight (card hover sheen), SectionHeader, brand icons
+  components/ui/   shared pieces: Reveal (scroll animation), SectionHeader, Barcode, brand icons
   data/site.ts     profile, links, experience, education and skills
   data/projects.json  the projects shown on the site
   hooks/           theme, local time and active-section hooks
   types/           shared TypeScript types
 index.html         page title, description, link preview tags, and theme setup
-src/index.css      monochrome color tokens, glass surfaces and chrome text for dark and light mode
+src/index.css      color tokens (ink, paper, orange accent) and brutalist building blocks: ruled grids, buttons, tags
 tailwind.config.js fonts and Tailwind colors (mapped to the CSS tokens)
 ```
 

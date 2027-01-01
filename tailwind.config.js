@@ -6,36 +6,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Archivo', 'Helvetica Neue', 'Arial', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
         bg: token('bg'),
-        surface: token('surface'),
-        'surface-2': token('surface-2'),
-        line: token('line'),
         fg: token('fg'),
         muted: token('muted'),
         faint: token('faint'),
         accent: token('accent'),
       },
       maxWidth: {
-        page: '72rem',
+        page: '90rem',
       },
       keyframes: {
         'pulse-dot': {
-          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-          '50%': { opacity: '0.4', transform: 'scale(0.85)' },
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.35' },
         },
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
+        blink: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
         },
       },
       animation: {
-        'pulse-dot': 'pulse-dot 2s ease-in-out infinite',
-        marquee: 'marquee 40s linear infinite',
+        'pulse-dot': 'pulse-dot 1.6s steps(2, jump-none) infinite',
+        blink: 'blink 1.1s step-end infinite',
       },
     },
   },

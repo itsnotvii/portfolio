@@ -14,9 +14,9 @@ export default function SectionHeader({
   meta?: ReactNode
 }) {
   return (
-    <Reveal className="mb-10 grid border-b-2 border-fg pb-6 md:mb-14 md:grid-cols-12 md:gap-6">
+    <Reveal className="mb-10 grid border-b border-fg pb-6 md:mb-14 md:grid-cols-12 md:gap-6">
       <p aria-hidden="true"
-        className="display condensed text-[clamp(6rem,16vw,14rem)] leading-[0.78] tracking-[-0.02em] md:col-span-3">
+        className="display condensed text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.8] text-muted tracking-[-0.02em] md:col-span-3">
         {index}
       </p>
       <div className="mt-6 flex flex-col justify-between gap-6 md:col-span-9 md:mt-0">
@@ -24,7 +24,7 @@ export default function SectionHeader({
           <span><span className="text-accent">■</span> {index} / {label}</span>
           {meta && <span className="text-muted">{meta}</span>}
         </div>
-        <h2 className="display text-[clamp(2.75rem,7.5vw,7rem)]">{title}</h2>
+        <h2 className="display text-[clamp(2.25rem,4.8vw,4.25rem)]">{title}</h2>
       </div>
     </Reveal>
   )

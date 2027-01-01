@@ -5,7 +5,7 @@ export const profile = {
   name: 'Thomas Johnson',
   role: 'Software Engineer',
   status: 'Open to Summer 2027 internships',
-  location: 'San Jose, CA',
+  location: 'San Francisco Bay Area',
   hometown: 'Kobe, Japan',
   timeZone: 'America/Los_Angeles',
   resume: '/SWE_Resume.pdf',
@@ -39,7 +39,7 @@ export const experience: Job[] = [
     orgShort: 'SCE',
     start: 'Aug 2026',
     end: 'Present',
-    location: 'San Jose, CA',
+    location: 'San Francisco Bay Area',
     highlight: true,
     bullets: [
       'Built the React frontend for SCE’s facial recognition office door system, working with teammates on the FPGA recognition pipeline and FastAPI unlock service',
@@ -51,7 +51,7 @@ export const experience: Job[] = [
     org: 'Away',
     start: 'Jun 2024',
     end: 'Present',
-    location: 'San Jose, CA',
+    location: 'San Francisco Bay Area',
     bullets: ['Advise customers on luggage and travel accessories, consistently meeting monthly sales targets'],
   },
   {
@@ -59,7 +59,7 @@ export const experience: Job[] = [
     org: 'Daiso Japan',
     start: 'Oct 2020',
     end: 'Apr 2024',
-    location: 'San Jose, CA',
+    location: 'San Francisco Bay Area',
     bullets: ['Served customers, ran POS transactions, and kept the store organized in a high-traffic retail setting'],
   },
 ]

@@ -113,9 +113,9 @@ export default function CommandMenu() {
             role="dialog" aria-modal="true" aria-label="Command menu"
             initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.15, ease: [0.7, 0, 0.2, 1] }}
-            className="offset relative w-full max-w-lg overflow-hidden border-2 border-fg bg-bg"
+            className="offset relative w-full max-w-lg overflow-hidden border border-fg bg-bg"
           >
-            <div className="flex items-center gap-3 border-b-2 border-fg px-4">
+            <div className="flex items-center gap-3 border-b border-fg px-4">
               <Search className="h-4 w-4 shrink-0 text-faint" />
               <input
                 ref={inputRef}

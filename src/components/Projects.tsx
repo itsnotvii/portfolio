@@ -34,9 +34,9 @@ export default function Projects() {
 
       <Reveal className="mt-6 md:mt-8">
         <a href={githubRepos} target="_blank" rel="noreferrer"
-          className="group flex items-center justify-between border-2 border-fg px-4 py-5 transition-colors hover:bg-fg hover:text-bg md:px-6">
-          <span className="text-xl font-extrabold uppercase tracking-[-0.03em] md:text-3xl">More projects on GitHub</span>
-          <span aria-hidden="true" className="text-3xl transition-transform group-hover:translate-x-2 md:text-4xl">→</span>
+          className="group flex items-center justify-between border border-fg px-4 py-5 transition-colors hover:bg-fg hover:text-bg md:px-6">
+          <span className="text-lg font-bold uppercase tracking-[-0.02em] md:text-2xl">More projects on GitHub</span>
+          <span aria-hidden="true" className="text-2xl transition-transform group-hover:translate-x-2">→</span>
         </a>
       </Reveal>
     </section>
@@ -47,7 +47,7 @@ export default function Projects() {
 
 function FeaturedCard({ project }: { project: Project }) {
   return (
-    <article className="grid border-2 border-fg lg:grid-cols-[1.2fr_1fr]">
+    <article className="grid border border-fg lg:grid-cols-[1.2fr_1fr]">
       <div className="flex flex-col gap-6 p-5 md:p-8">
         <Head project={project} n={1} featured />
         <p className="max-w-2xl text-lg leading-snug">{project.description}</p>
@@ -58,7 +58,7 @@ function FeaturedCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="relative border-t-2 border-fg bg-accent text-black lg:border-l-2 lg:border-t-0">
+      <div className="relative border-t border-fg bg-fg/[0.03] lg:border-l lg:border-t-0">
         {project.pipeline ? (
           <Pipeline steps={project.pipeline} />
         ) : project.image ? (
@@ -71,7 +71,7 @@ function FeaturedCard({ project }: { project: Project }) {
 
 function ProjectCard({ project, n }: { project: Project; n: number }) {
   return (
-    <article className="flex h-full flex-col border-2 border-fg">
+    <article className="flex h-full flex-col border border-fg">
       {project.image && <Screenshot project={project} n={n} />}
       <div className="flex flex-1 flex-col gap-5 p-5 md:p-6">
         <Head project={project} n={n} />
@@ -102,7 +102,7 @@ function Head({ project, n, featured }: { project: Project; n: number; featured?
           </span>
         )}
       </div>
-      <h3 className={`display ${featured ? 'text-[clamp(2.5rem,5.5vw,5rem)]' : 'text-[clamp(2rem,3.4vw,3rem)]'}`}>
+      <h3 className={`display ${featured ? 'text-[clamp(2rem,3.8vw,3.5rem)]' : 'text-[clamp(1.75rem,2.6vw,2.25rem)]'}`}>
         {project.title}
       </h3>
     </header>
@@ -111,7 +111,7 @@ function Head({ project, n, featured }: { project: Project; n: number; featured?
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="flex flex-col gap-2 border-l-2 border-fg pl-4">
+    <ul className="flex flex-col gap-2 border-l border-fg pl-4">
       {items.map((b) => (
         <li key={b} className="text-[15px] leading-snug text-muted">{b}</li>
       ))}
@@ -121,7 +121,7 @@ function Bullets({ items }: { items: string[] }) {
 
 function Specs({ project }: { project: Project }) {
   return (
-    <dl className="grid grid-cols-[6.5rem_1fr] border-t-2 border-fg text-sm">
+    <dl className="grid grid-cols-[6.5rem_1fr] border-t border-fg text-sm">
       {project.role && (
         <>
           <dt className="label border-b border-fg py-2.5 text-muted">Role</dt>
@@ -170,11 +170,11 @@ function Screenshot({ project, n }: { project: Project; n: number }) {
       className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]" />
   )
   return (
-    <figure className="group border-b-2 border-fg">
+    <figure className="group border-b border-fg">
       <div className="overflow-hidden">
         {href ? <a href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">{img}</a> : img}
       </div>
-      <figcaption className="label flex justify-between gap-4 border-t-2 border-fg px-3 py-2">
+      <figcaption className="label flex justify-between gap-4 border-t border-fg px-3 py-2">
         <span>Fig. {pad(n)}</span>
         <span className="truncate text-muted">{host}</span>
       </figcaption>
@@ -195,7 +195,7 @@ function Pipeline({ steps }: { steps: string[] }) {
 
   return (
     <div className="flex h-full flex-col p-5 md:p-8">
-      <div className="label flex justify-between border-b-2 border-black pb-2">
+      <div className="label flex justify-between border-b border-fg pb-2 text-muted">
         <span>System diagram</span>
         <span>Stage {pad(Math.min(active, steps.length - 1) + 1)}/{pad(steps.length)}</span>
       </div>
@@ -205,19 +205,19 @@ function Pipeline({ steps }: { steps: string[] }) {
           const last = i === steps.length - 1
           return (
             <li key={step} className="flex flex-col">
-              <div className={`flex items-center border-2 border-black transition-colors duration-200 ${
-                lit ? (last ? 'bg-emerald-500 text-black' : 'bg-black text-accent') : 'bg-transparent'
+              <div className={`flex items-center border transition-colors duration-200 ${
+                lit ? (last ? 'border-emerald-500 bg-emerald-500 text-black' : 'border-fg text-fg') : 'border-fg/25 text-faint'
               }`}>
-                <span className="label w-12 shrink-0 border-r-2 border-black py-2.5 text-center">{pad(i + 1)}</span>
-                <span className="px-3 font-bold uppercase tracking-[-0.01em]">{step}</span>
+                <span className="label w-12 shrink-0 border-r border-current py-2.5 text-center opacity-70">{pad(i + 1)}</span>
+                <span className="px-3 text-sm font-semibold uppercase">{step}</span>
                 {last && <span className="label ml-auto px-3">{lit ? 'Unlocked' : 'Locked'}</span>}
               </div>
-              {!last && <span aria-hidden="true" className="ml-6 h-3 w-[2px] bg-black" />}
+              {!last && <span aria-hidden="true" className="ml-6 h-3 w-px bg-fg" />}
             </li>
           )
         })}
       </ol>
-      <p className="label border-t-2 border-black pt-2">Walk up → get recognized → door unlocks</p>
+      <p className="label border-t border-fg pt-2 text-muted">Walk up → get recognized → door unlocks</p>
     </div>
   )
 }

@@ -13,7 +13,7 @@ const LINKS = [
 
 // This section is inverted (ink background, paper text), so colors use bg/fg swapped.
 const inputClass =
-  'w-full border-2 border-bg bg-transparent px-4 py-3 text-base text-bg placeholder:text-bg/40 transition-colors focus:border-accent focus:outline-none'
+  'w-full border border-bg bg-transparent px-4 py-3 text-base text-bg placeholder:text-bg/40 transition-colors focus:border-accent focus:outline-none'
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
@@ -42,12 +42,12 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-fg text-bg">
       <div className="mx-auto max-w-page px-4 py-20 md:px-6 md:py-28">
-        <Reveal className="border-b-2 border-bg pb-6">
+        <Reveal className="border-b border-bg pb-6">
           <p className="label mb-6 flex justify-between">
             <span><span className="text-accent">■</span> 04 / Contact</span>
             <span className="opacity-60">Open to Summer 2027 internships</span>
           </p>
-          <h2 className="display text-[clamp(3.5rem,12vw,11rem)]">
+          <h2 className="display text-[clamp(3rem,8vw,7rem)]">
             Let’s build<br />something<span className="text-accent">.</span>
           </h2>
         </Reveal>
@@ -59,13 +59,13 @@ export default function Contact() {
               conversation about a project. Send a message or find me below.
             </p>
 
-            <ul className="border-t-2 border-bg">
+            <ul className="border-t border-bg">
               {LINKS.map(({ label, handle, href }, i) => (
                 <li key={label}>
                   <a href={href} target="_blank" rel="noreferrer"
-                    className="group flex items-center gap-4 border-b-2 border-bg py-4 transition-colors hover:bg-accent hover:text-black">
+                    className="group flex items-center gap-4 border-b border-bg py-4 transition-colors hover:bg-accent hover:text-black">
                     <span className="label w-8 pl-2 opacity-60">0{i + 1}</span>
-                    <span className="flex-1 text-2xl font-extrabold uppercase tracking-[-0.03em]">{label}</span>
+                    <span className="flex-1 text-xl font-bold uppercase tracking-[-0.02em]">{label}</span>
                     <span className="label opacity-60">{handle}</span>
                     <span aria-hidden="true" className="pr-2 text-2xl transition-transform group-hover:translate-x-1">↗</span>
                   </a>
@@ -76,16 +76,16 @@ export default function Contact() {
 
           <Reveal delay={0.1} className="lg:col-span-7">
             {status === 'sent' ? (
-              <div className="flex min-h-[360px] flex-col justify-between border-2 border-bg p-6" role="status">
+              <div className="flex min-h-[360px] flex-col justify-between border border-bg p-6" role="status">
                 <p className="label flex items-center gap-2">
                   <span className="h-2.5 w-2.5 bg-emerald-500" /> Transmission received
                 </p>
                 <div>
-                  <p className="display text-5xl">Message sent.</p>
+                  <p className="display text-4xl">Message sent.</p>
                   <p className="mt-3 opacity-70">Thanks for reaching out. I’ll get back to you soon.</p>
                 </div>
                 <button type="button" onClick={() => setStatus('idle')}
-                  className="label self-start border-b-2 border-bg pb-0.5 transition-colors hover:border-accent hover:text-accent">
+                  className="label self-start border-b border-bg pb-0.5 transition-colors hover:border-accent hover:text-accent">
                   Send another
                 </button>
               </div>
@@ -112,7 +112,7 @@ export default function Contact() {
                 <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                 {status === 'error' && (
-                  <p className="label border-2 border-red-500 px-3 py-2 text-red-500" role="alert">
+                  <p className="label border border-red-500 px-3 py-2 text-red-500" role="alert">
                     Error — something went wrong. Please try again.
                   </p>
                 )}

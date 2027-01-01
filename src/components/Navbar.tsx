@@ -18,7 +18,7 @@ export default function Navbar() {
   const [isMac] = useState(() => /Mac|iPhone|iPad/.test(navigator.userAgent))
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-fg bg-bg">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-fg bg-bg">
       <nav aria-label="Main" className="label mx-auto flex h-12 max-w-page items-stretch px-4 md:px-6">
         <a href="#home" aria-label="Thomas Johnson, back to top"
           className="flex items-center gap-2 pr-4 font-semibold">
@@ -45,17 +45,17 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="ml-auto flex items-stretch border-l-2 border-fg sm:ml-4">
+        <div className="ml-auto flex items-stretch border-l border-fg sm:ml-4">
           <button type="button" onClick={openCommandMenu} aria-label="Open command menu"
             className="hidden items-center px-3 transition-colors hover:bg-fg hover:text-bg sm:flex">
             {isMac ? '⌘' : 'Ctrl '}K
           </button>
           <button type="button" onClick={toggle} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            className="flex w-[4.5rem] items-center justify-center border-fg transition-colors hover:bg-fg hover:text-bg sm:border-l-2">
+            className="flex w-[4.5rem] items-center justify-center border-fg transition-colors hover:bg-fg hover:text-bg sm:border-l">
             {theme === 'light' ? 'Dark' : 'Light'}
           </button>
           <button type="button" onClick={openCommandMenu} aria-label="Open menu"
-            className="flex items-center border-l-2 border-fg px-3 transition-colors hover:bg-fg hover:text-bg sm:hidden">
+            className="flex items-center border-l border-fg px-3 transition-colors hover:bg-fg hover:text-bg sm:hidden">
             Menu
           </button>
         </div>

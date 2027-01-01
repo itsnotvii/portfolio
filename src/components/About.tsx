@@ -9,7 +9,7 @@ export default function About() {
 
   return (
     <section id="about" className="mx-auto max-w-page px-4 py-20 md:px-6 md:py-28">
-      <SectionHeader index="03" label="About" title="About me" meta="神戸 → San Jose" />
+      <SectionHeader index="03" label="About" title="About me" meta="神戸 → SF Bay Area" />
 
       <Reveal>
         <div className="ruled md:grid-cols-12">
@@ -21,7 +21,7 @@ export default function About() {
           {/* Bio */}
           <div className="flex flex-col gap-6 p-5 md:col-span-8 md:p-8">
             <Label n="A">Biography</Label>
-            <p className="text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+            <p className="text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-[1.15] tracking-[-0.02em]">
               Born and raised in Kobe, Japan. Moved to the United States in 2015. Now studying Software Engineering at
               San José State.
             </p>
@@ -34,7 +34,7 @@ export default function About() {
               </p>
               <p>
                 I’m graduating in May 2028 and looking for a{' '}
-                <span className="bg-accent px-1 font-medium text-black">software engineering internship for summer 2027</span>.
+                <span className="font-medium text-fg underline decoration-accent decoration-2 underline-offset-4">software engineering internship for summer 2027</span>.
                 I got into electronics and computers early, back in Kobe.
               </p>
             </div>
@@ -42,7 +42,7 @@ export default function About() {
 
           {/* Location */}
           <Cell n="B" label="Location" className="md:col-span-4">
-            <p className="display text-3xl">{profile.location}</p>
+            <p className="display text-2xl">{profile.location}</p>
             <p className="mt-2 text-sm text-muted">Originally from {profile.hometown}</p>
             <p className="label mt-auto pt-6">Local time — {time} PT</p>
           </Cell>
@@ -51,11 +51,11 @@ export default function About() {
           <Cell n="C" label="Languages" className="md:col-span-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="display text-3xl">EN</p>
+                <p className="display text-2xl">EN</p>
                 <p className="mt-2 text-sm text-muted">English · Fluent</p>
               </div>
               <div>
-                <p className="display text-3xl" lang="ja">日本語</p>
+                <p className="display text-2xl" lang="ja">日本語</p>
                 <p className="mt-2 text-sm text-muted">Japanese · Fluent</p>
               </div>
             </div>
@@ -64,7 +64,7 @@ export default function About() {
 
           {/* Education */}
           <Cell n="D" label="Education" className="md:col-span-5">
-            <p className="display text-3xl">SJSU</p>
+            <p className="display text-2xl">SJSU</p>
             <p className="mt-2 text-sm text-muted">{education.school} · {education.degree} · {education.graduation}</p>
             <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">
               {education.coursework.map((c) => (
@@ -75,7 +75,7 @@ export default function About() {
 
           {/* Toolbox */}
           <Cell n="E" label="Toolbox" className="md:col-span-7">
-            <dl className="grid grid-cols-[6.5rem_1fr] border-t-2 border-fg">
+            <dl className="grid grid-cols-[6.5rem_1fr] border-t border-fg">
               {skills.map(({ group, items }) => (
                 <div key={group} className="contents">
                   <dt className="label border-b border-fg py-2.5 text-muted">{group}</dt>

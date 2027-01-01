@@ -1,43 +1,31 @@
 import type { ReactNode } from 'react'
-import { Clock, GraduationCap, Languages, Layers, MapPin } from 'lucide-react'
 import { education, profile, skills } from '../data/site'
 import { useLocalTime } from '../hooks/useLocalTime'
 import Reveal from './ui/Reveal'
-import Spotlight from './ui/Spotlight'
-import SectionHeader, { Em } from './ui/SectionHeader'
+import SectionHeader from './ui/SectionHeader'
 
 export default function About() {
   const time = useLocalTime(profile.timeZone)
 
   return (
-    <section id="about" className="mx-auto max-w-page px-6 py-24 md:py-28">
-      <SectionHeader index="03" label="About" title={<>A bit <Em>about me</Em></>} />
+    <section id="about" className="mx-auto max-w-page px-4 py-20 md:px-6 md:py-28">
+      <SectionHeader index="03" label="About" title="About me" meta="神戸 → SF Bay Area" />
 
-      <div className="grid gap-4 md:grid-cols-6">
-        {/* Photo */}
-        <Reveal className="md:col-span-2 md:row-span-2">
-          <div className="card group relative h-full min-h-[380px] overflow-hidden">
-            <img src={profile.photo} alt={profile.name}
-              className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
-              <div>
-                <p className="font-medium">{profile.name}</p>
-                <p className="text-sm text-white/75">{profile.role}</p>
-              </div>
-              <span className="font-mono text-xs text-white/80" lang="ja">神戸 → San Jose</span>
-            </div>
-          </div>
-        </Reveal>
+      <Reveal>
+        <div className="ruled md:grid-cols-12">
+          {/* Photo */}
+          <figure className="md:col-span-4 md:row-span-2">
+            <img src={profile.photo} alt={profile.name} className="aspect-[5/6] h-full w-full object-cover" />
+          </figure>
 
-        {/* Bio */}
-        <Reveal delay={0.05} className="md:col-span-4">
-          <Spotlight className="h-full p-7 md:p-9">
-            <div className="flex max-w-2xl flex-col gap-4 text-[15px] leading-relaxed text-muted md:text-base">
-              <p>
-                Born and raised in <span className="text-fg">Kobe, Japan</span>, I got into electronics and computers
-                early. I moved to the United States in 2015, and today I study Software Engineering at San José State.
-              </p>
+          {/* Bio */}
+          <div className="flex flex-col gap-6 p-5 md:col-span-8 md:p-8">
+            <Label n="A">Biography</Label>
+            <p className="text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-[1.15] tracking-[-0.02em]">
+              Born and raised in Kobe, Japan. Moved to the United States in 2015. Now studying Software Engineering at
+              San José State.
+            </p>
+            <div className="grid gap-5 text-[15px] leading-snug text-muted md:grid-cols-2">
               <p>
                 I build <span className="text-fg">full-stack web apps</span> and like adding AI where it actually helps,
                 from a digit classifier that runs entirely in the browser to an inventory system that forecasts demand.
@@ -46,82 +34,76 @@ export default function About() {
               </p>
               <p>
                 I’m graduating in May 2028 and looking for a{' '}
-                <span className="text-fg">software engineering internship for summer 2027</span>.
+                <span className="font-medium text-fg underline decoration-accent decoration-2 underline-offset-4">software engineering internship for summer 2027</span>.
+                I got into electronics and computers early, back in Kobe.
               </p>
             </div>
-          </Spotlight>
-        </Reveal>
+          </div>
 
-        {/* Location */}
-        <Reveal delay={0.1} className="md:col-span-2">
-          <Tile icon={<MapPin className="h-4 w-4" />} label="Location">
-            <p className="text-lg font-medium text-fg">{profile.location}</p>
-            <p className="mt-1 text-sm text-muted">Originally from {profile.hometown}</p>
-            <p className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-faint">
-              <Clock className="h-3.5 w-3.5" /> {time} PT
-            </p>
-          </Tile>
-        </Reveal>
+          {/* Location */}
+          <Cell n="B" label="Location" className="md:col-span-4">
+            <p className="display text-2xl">{profile.location}</p>
+            <p className="mt-2 text-sm text-muted">Originally from {profile.hometown}</p>
+            <p className="label mt-auto pt-6">Local time — {time} PT</p>
+          </Cell>
 
-        {/* Languages */}
-        <Reveal delay={0.15} className="md:col-span-2">
-          <Tile icon={<Languages className="h-4 w-4" />} label="Languages">
-            <div className="flex items-end justify-between gap-4">
+          {/* Languages */}
+          <Cell n="C" label="Languages" className="md:col-span-4">
+            <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-lg font-medium text-fg">English</p>
-                <p className="text-sm text-muted">Fluent</p>
+                <p className="display text-2xl">EN</p>
+                <p className="mt-2 text-sm text-muted">English · Fluent</p>
               </div>
-              <div className="text-right">
-                <p className="text-lg font-medium text-fg" lang="ja">日本語</p>
-                <p className="text-sm text-muted">Fluent</p>
+              <div>
+                <p className="display text-2xl" lang="ja">日本語</p>
+                <p className="mt-2 text-sm text-muted">Japanese · Fluent</p>
               </div>
             </div>
-            <p className="mt-5 font-mono text-xs text-faint">Bilingual EN / JP</p>
-          </Tile>
-        </Reveal>
+            <p className="label mt-auto pt-6">Bilingual EN / JP</p>
+          </Cell>
 
-        {/* Education */}
-        <Reveal delay={0.1} className="md:col-span-2">
-          <Tile icon={<GraduationCap className="h-4 w-4" />} label="Education">
-            <p className="text-lg font-medium text-fg">{education.school}</p>
-            <p className="mt-1 text-sm text-muted">{education.degree} · {education.graduation}</p>
-            <ul className="mt-5 flex flex-wrap gap-1.5">
+          {/* Education */}
+          <Cell n="D" label="Education" className="md:col-span-5">
+            <p className="display text-2xl">SJSU</p>
+            <p className="mt-2 text-sm text-muted">{education.school} · {education.degree} · {education.graduation}</p>
+            <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">
               {education.coursework.map((c) => (
-                <li key={c} className="chip">{c}</li>
+                <li key={c} className="tag">{c}</li>
               ))}
             </ul>
-          </Tile>
-        </Reveal>
+          </Cell>
 
-        {/* Stack */}
-        <Reveal delay={0.15} className="md:col-span-4">
-          <Tile icon={<Layers className="h-4 w-4" />} label="Toolbox">
-            <div className="grid gap-5 sm:grid-cols-3">
+          {/* Toolbox */}
+          <Cell n="E" label="Toolbox" className="md:col-span-7">
+            <dl className="grid grid-cols-[6.5rem_1fr] border-t border-fg">
               {skills.map(({ group, items }) => (
-                <div key={group}>
-                  <p className="mb-2.5 text-sm font-medium text-fg">{group}</p>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {items.map((s) => (
-                      <li key={s} className="chip">{s}</li>
-                    ))}
-                  </ul>
+                <div key={group} className="contents">
+                  <dt className="label border-b border-fg py-2.5 text-muted">{group}</dt>
+                  <dd className="border-b border-fg py-2 text-sm font-medium">{items.join(' / ')}</dd>
                 </div>
               ))}
-            </div>
-          </Tile>
-        </Reveal>
-      </div>
+            </dl>
+          </Cell>
+        </div>
+      </Reveal>
     </section>
   )
 }
 
-function Tile({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+function Label({ n, children }: { n: string; children: ReactNode }) {
   return (
-    <Spotlight className="flex h-full flex-col p-6 md:p-7">
-      <p className="eyebrow mb-5 flex items-center gap-2">
-        <span className="text-accent">{icon}</span> {label}
-      </p>
+    <p className="label flex justify-between text-muted">
+      <span>{children}</span>
+      <span>{n}</span>
+    </p>
+  )
+}
+
+function Cell({ n, label, className = '', children }: { n: string; label: string; className?: string; children: ReactNode }) {
+  return (
+    <div className={`flex flex-col gap-5 p-5 md:p-6 ${className}`}>
+      <Label n={n}>{label}</Label>
       <div className="flex flex-1 flex-col">{children}</div>
-    </Spotlight>
+    </div>
   )
 }

@@ -18,7 +18,33 @@
       { "name": "Docker", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
       { "name": "AMD Kria KV260", "icon": "https://cdn.simpleicons.org/amd/a1a1aa" }
     ],
-    "pipeline": ["Camera", "Kria KV260 · VART", "512-d embedding", "Cosine match", "FastAPI", "Door unlocks"]
+    "pipeline": ["Camera", "Kria KV260 · VART", "512-d embedding", "Cosine match", "FastAPI", "Door unlocks"],
+    "pipelineStates": ["Locked", "Unlocked"],
+    "pipelineCaption": "Walk up → get recognized → door unlocks"
+  },
+  {
+    "id": 4,
+    "title": "mini-ci",
+    "context": "Solo project · 2026",
+    "role": "Container runtime, runner, job queue & webhook server",
+    "description": "A small continuous integration system built from scratch, including its own container runtime in C++. Push to GitHub, and mini-ci tests that exact commit in isolated containers, then puts a green check or a red X on it. It tests itself: every push compiles the runtime inside a container made by that same runtime.",
+    "bullets": [
+      "Container runtime with no Docker or container library: UTS, PID and mount namespaces, pivot_root into Alpine Linux, OverlayFS on tmpfs for a clean disk every run, and cgroups v2 limits (512 MB, half a CPU core, 64 processes)",
+      "Starts a container in 2.2 ms (median of 30 runs), versus 110.4 ms for Docker with --network none, which does much more on each start",
+      "PostgreSQL as the job queue: FOR UPDATE SKIP LOCKED lets several workers take jobs without ever taking the same one, and jobs survive a crash. GitHub webhooks are verified by HMAC signature"
+    ],
+    "tech": [
+      { "name": "C++", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
+      { "name": "Linux", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+      { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+      { "name": "FastAPI", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
+      { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+      { "name": "GitHub API", "icon": "https://cdn.simpleicons.org/github/a1a1aa" }
+    ],
+    "github": "https://github.com/itsnotvii/mini-ci",
+    "pipeline": ["git push", "Webhook · HMAC verified", "PostgreSQL job queue", "Worker claims job", "mini container · ci.toml", "GitHub check"],
+    "pipelineStates": ["Running", "Passed"],
+    "pipelineCaption": "Exit code 0 → green check · anything else → red X"
   },
   {
     "id": 2,

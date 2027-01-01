@@ -107,15 +107,15 @@ export default function CommandMenu() {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
         >
-          <div className="absolute inset-0 bg-bg/40 backdrop-blur-[3px]" onClick={close} />
+          <div className="absolute inset-0 bg-bg/70" onClick={close} />
 
           <motion.div
             role="dialog" aria-modal="true" aria-label="Command menu"
-            initial={{ opacity: 0, scale: 0.97, y: -8 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -8 }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-strong relative w-full max-w-lg overflow-hidden rounded-3xl"
+            initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.15, ease: [0.7, 0, 0.2, 1] }}
+            className="offset relative w-full max-w-lg overflow-hidden border border-fg bg-bg"
           >
-            <div className="flex items-center gap-3 border-b border-fg/[0.08] px-4">
+            <div className="flex items-center gap-3 border-b border-fg px-4">
               <Search className="h-4 w-4 shrink-0 text-faint" />
               <input
                 ref={inputRef}
@@ -125,18 +125,18 @@ export default function CommandMenu() {
                 onKeyDown={onInputKey}
                 placeholder="Search or jump to…"
                 aria-label="Search commands"
-                className="h-12 w-full bg-transparent text-sm text-fg placeholder:text-faint focus:outline-none"
+                className="h-14 w-full bg-transparent text-base font-medium text-fg placeholder:text-faint focus:outline-none"
               />
-              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint">ESC</kbd>
+              <kbd className="border border-fg px-1.5 py-0.5 font-mono text-[10px]">ESC</kbd>
             </div>
 
-            <div className="max-h-[50vh] overflow-y-auto p-2">
+            <div className="max-h-[50vh] overflow-y-auto">
               {groups.length === 0 && (
                 <p className="px-3 py-8 text-center text-sm text-faint">No results for “{query}”</p>
               )}
               {groups.map(({ group, items: groupItems }) => (
-                <div key={group} className="mb-1">
-                  <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">{group}</p>
+                <div key={group}>
+                  <p className="label border-b border-fg px-4 py-1.5 text-muted">{group}</p>
                   {groupItems.map((item) => {
                     const selected = filtered[index]?.id === item.id
                     return (
@@ -145,13 +145,13 @@ export default function CommandMenu() {
                         type="button"
                         onMouseEnter={() => setIndex(filtered.indexOf(item))}
                         onClick={() => runItem(item)}
-                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
-                          selected ? 'bg-fg/[0.07] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]' : 'text-muted'
+                        className={`flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold uppercase tracking-[-0.01em] ${
+                          selected ? 'bg-fg text-bg' : 'text-fg'
                         }`}
                       >
-                        <span className={selected ? 'text-accent' : 'text-faint'}>{item.icon}</span>
+                        <span className={selected ? 'text-accent' : 'text-muted'}>{item.icon}</span>
                         <span className="flex-1">{item.label}</span>
-                        {item.external && <ArrowUpRight className="h-3.5 w-3.5 text-faint" />}
+                        {item.external && <ArrowUpRight className="h-3.5 w-3.5" />}
                       </button>
                     )
                   })}
